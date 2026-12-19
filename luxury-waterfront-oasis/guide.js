@@ -1,0 +1,5 @@
+(function(){var t=document.getElementById("toast");function toast(m){t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var v=document.getElementById(b.getAttribute("data-copy")).textContent;
+function ok(){toast("Copied")}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,function(){fallback(v)})}else fallback(v);
+function fallback(x){var ta=document.createElement("textarea");ta.value=x;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(err){}document.body.removeChild(ta)}});
+var n=document.getElementById("navEmg");if(n)n.addEventListener("click",function(){location.href="./index.html#emergency"});})();
