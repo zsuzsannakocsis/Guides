@@ -30,7 +30,7 @@ var markers={};
 SP.forEach(function(s){var c=catOf(s.primary);var m=L.marker([s.lat,s.lng],{title:s.name,icon:L.divIcon({className:"",iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28],html:'<div class="mk" style="background:'+c.color+'"><span>'+c.icon+'</span></div>'})});
  m.bindPopup('<div class="pop"><b>'+esc(s.name)+'</b><span class="small">'+esc(c.label)+' · '+esc(s.price)+' · '+esc(s.label)+'</span><br><button class="btn sm" type="button" data-open="'+s.id+'">Details</button></div>');markers[s.id]=m;m.addTo(map)});
 function fitAll(ids){var pts=[[S.home.lat,S.home.lng]];ids.forEach(function(i){pts.push([byId[i].lat,byId[i].lng])});map.fitBounds(L.latLngBounds(pts).pad(.08),{maxZoom:15})}
-map.setView([S.home.lat,S.home.lng],13);
+map.setView([S.home.lat,S.home.lng],14);
 /* ---------- filter/search ---------- */
 var activeCat="all",q="";
 var pills=[{id:"all",label:"All",color:"#1B2A3D"}].concat(CATS).concat([{id:"datenight",label:"Date Night",color:"#8E3B5E"},{id:"fav",label:"Host Favorites",color:"#A68952"},{id:"saved",label:"Saved ♥",color:"#B23A2E"}]);
@@ -51,7 +51,7 @@ function setCat(c,fit){activeCat=c;var l=render();if(fit&&l.length)fitAll(l.map(
 $("#pills").addEventListener("click",function(e){var b=e.target.closest(".pillbtn");if(b)setCat(b.getAttribute("data-cat"),true)});
 var si=$("#search");si.addEventListener("input",function(){q=si.value.trim().toLowerCase();render()});
 $("#searchClear").addEventListener("click",function(){si.value="";q="";render();si.focus()});
-$("#resetSearch").addEventListener("click",function(){si.value="";q="";activeCat="all";render();map.setView([S.home.lat,S.home.lng],13)});
+$("#resetSearch").addEventListener("click",function(){si.value="";q="";activeCat="all";render();map.setView([S.home.lat,S.home.lng],14)});
 /* view toggle */
 function setView(v){$("#exploreBody").setAttribute("data-view",v);$$("#viewToggle button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});if(v==="map")setTimeout(function(){map.invalidateSize()},60)}
 $("#viewToggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setView(b.getAttribute("data-v"))});

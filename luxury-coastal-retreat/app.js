@@ -249,8 +249,7 @@
     map.fitBounds(b, { paddingTopLeft: [36, topPad()], paddingBottomRight: [36, bottom], maxZoom: opts.maxZoom || 17, animate: opts.animate !== false });
   }
   function initialView(animate) {
-    // Home base + nearby spots
-    fitSpots(SPOTS.filter(s => s.mins <= 15 && s.scope !== "emergency"), { animate: !!animate, maxZoom: 14, bottom: 100 });
+    map.setView([HOME.lat, HOME.lng], 13, { animate: !!animate });
   }
 
   /* ---------- chips ---------- */
